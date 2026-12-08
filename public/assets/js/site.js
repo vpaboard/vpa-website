@@ -127,10 +127,6 @@
       { name: "[Name]", role: "Treasurer", business: "[Business]" },
       { name: "[Name]", role: "Secretary", business: "[Business]" }
     ],
-    testimonials: [
-      { quote: "[Quote from a member business owner about why they joined and what it has done for them.]", name: "[Owner name]", business: "[Business name]", street: "Washington Blvd" },
-      { quote: "[Quote from a second member, ideally a different type of business.]", name: "[Owner name]", business: "[Business name]", street: "Pacific Ave" }
-    ],
     directory: [
       { "business name": "[Member business]", category: "Food & drink", address: "Washington Blvd", "website or instagram": "", "member discount": "[10% off for VPA members]", "photo file": "" },
       { "business name": "[Member business]", category: "Retail", address: "Pacific Ave", "website or instagram": "", "member discount": "", "photo file": "" },
@@ -258,20 +254,6 @@
     wrap.hidden = false;
   }
 
-  function renderTestimonials(box, rows) {
-    var list = rows.filter(function (r) { return r.quote; });
-    var holder = $("[data-testimonials-wrap]");
-    if (!list.length) { if (holder) holder.hidden = true; fromMembersCheck(); return; }
-    clear(box);
-    list.forEach(function (t) {
-      var who = [t.business, t.street].filter(Boolean).join(", ");
-      var cap = el("figcaption", null, [el("strong", { text: t.name || "A member" })]);
-      if (who) cap.appendChild(document.createTextNode(", " + who));
-      box.appendChild(el("figure", { class: "quote" }, [el("blockquote", { text: "“" + t.quote + "”" }), cap]));
-    });
-    if (holder) holder.hidden = false;
-    fromMembersCheck();
-  }
   function fromMembersCheck() {
     var sec = $("[data-from-members]");
     if (!sec) return;
@@ -355,7 +337,6 @@
       ["[data-vpa=events]", "events", renderEvents],
       ["[data-vpa=news]", "news", renderNews],
       ["[data-vpa=board]", "board", renderBoard],
-      ["[data-vpa=testimonials]", "testimonials", renderTestimonials],
       ["[data-vpa=directory]", "directory", renderDirectory],
       ["[data-vpa=member-names]", "directory", renderMemberNames]
     ];
